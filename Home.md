@@ -40,3 +40,5 @@ type forward;
 forwarders { 192.168.0.3; };
 forward only;
 };
+
+et le ping fonctionne bien
