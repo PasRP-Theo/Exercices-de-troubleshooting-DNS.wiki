@@ -34,7 +34,7 @@ Identification du problème
 Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exécution de la commande ping [www.woodytoys.lab](http://www.woodytoys.lab/) L'erreur : ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
 ![image](https://github.com/user-attachments/assets/da156043-04ee-4568-a6a8-f87172c1e139)
 
-j'ai ajouté cette zone dans le soa et dans le resovler j'ai mis une zone inverse afin qu'il forward bien la requete
+j'ai ajouté cette zone dans le resovler afin qu'il forward bien la requete
 zone "woodytoys.lab" IN {
 type forward;
 forwarders { 192.168.0.3; };
@@ -42,3 +42,4 @@ forward only;
 };
 
 et le ping fonctionne bien
+![image](https://github.com/user-attachments/assets/19d9a233-191c-48dd-8d22-5fdf1288924e)
