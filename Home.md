@@ -12,4 +12,6 @@ j'ai relancer le resovler en killant le precédent et les pings, dig et dig -x m
 ![image](https://github.com/user-attachments/assets/448a9f1b-501c-4da3-bb8a-1b5922f0c3a7)
 ![image](https://github.com/user-attachments/assets/bcc9883f-54b9-4e9b-92d1-2f93b6f80876)
 
-Situation 1
+Situation 2
+Identification du problème
+Lors de l'exécution de la commande ping(client) www.woodytoys.lab ca fontionne mais lors de l'exécution de la commande ping(client) www.woodytoys.lab (http://www.woodytoys.lab/) L'erreur : ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
