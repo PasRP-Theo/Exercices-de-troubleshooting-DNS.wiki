@@ -15,3 +15,21 @@ j'ai relancer le resovler en killant le precédent et les pings, dig et dig -x m
 # Situation 2
 Identification du problème
 Lors de l'exécution de la commande ping(client) www.woodytoys.lab ca fontionne mais lors de l'exécution de la commande ping(client) www.woodytoys.lab (http://www.woodytoys.lab/) L'erreur : ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
+![image](https://github.com/user-attachments/assets/05a2fd2a-b8f6-4a6f-b831-191f77ad9e61)
+
+j'ai tester des dig avec le soa mais les resulats etaitent connection refused
+![image](https://github.com/user-attachments/assets/6cd35d9e-74a8-4aa3-b3d9-44f5cc4a257f)
+
+j'ai donc fais des dig a partir du resovler pour voir ce qui ne tournait pas correctement
+il trouve le domaine
+![image](https://github.com/user-attachments/assets/8c01c189-608e-46f4-b4b0-7c8070e019ad)
+il y a donc une erreur dans le soa
+j'ai changé le liston-on 127.0.0.1/24 en liste-on any
+![image](https://github.com/user-attachments/assets/11f1c2e2-2114-446c-942c-2ab6061216de)
+et tous les pings fonctionnent et les digs aussi
+
+
+# Situation 2
+Identification du problème
+Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exécution de la commande ping [www.woodytoys.lab](http://www.woodytoys.lab/) L'erreur : ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
+![image](https://github.com/user-attachments/assets/da156043-04ee-4568-a6a8-f87172c1e139)
