@@ -29,7 +29,7 @@ j'ai changé le liston-on 127.0.0.1/24 en liste-on any
 et tous les pings fonctionnent et les digs aussi
 
 
-# Situation 2
+# Situation 3
 Identification du problème
 Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exécution de la commande ping [www.woodytoys.lab](http://www.woodytoys.lab/) L'erreur : ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
 ![image](https://github.com/user-attachments/assets/da156043-04ee-4568-a6a8-f87172c1e139)
