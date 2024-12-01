@@ -74,6 +74,10 @@ La configuration du fichier named.conf dans le SOA.
 j'ai changé le liston-on 127.0.0.1/24 en listen-on 192.168.0.3 ; 127.0.0.1; ainsi que le allow-query en 192.168.0.0/24; localhost dans les options du named.conf du SOA, cela permet au serveur d’écouter à la fois sur l’adresse 192.168.0.3 et sur localhost. De plus, la modification de allow-query à 192.168.0.0/24; localhost; autorise les requêtes provenant de votre réseau local et de la machine locale.
 ![image](https://github.com/user-attachments/assets/b0e963a5-b1d4-4f6f-9979-7d0ccb9e97f3)
 
+Apres cette modification, les pings fonctionnent
+![image](https://github.com/user-attachments/assets/8ca99378-49bc-4e7f-b92c-4ad01c4ea0cc)
+
+
 -----------------------------------------------
 # Situation 3
 ## Identification du problème
