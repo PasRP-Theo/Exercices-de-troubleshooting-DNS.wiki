@@ -67,6 +67,9 @@ j'ai donc fais des dig a partir du resovler pour voir ce qui ne tournait pas cor
 et en effet, il ne trouve pas le domaine
 ![image](https://github.com/user-attachments/assets/8c01c189-608e-46f4-b4b0-7c8070e019ad)
 
+j'ai aussi fais une capture whire shark entre le resolver et le switch et cela met comme erreur destination unreachable
+![image](https://github.com/user-attachments/assets/cae4e8d7-d801-47b7-b1e4-a3ec48d93c30)
+
 ## Collecte des symptômes
 La configuration du fichier named.conf dans le SOA.
 
