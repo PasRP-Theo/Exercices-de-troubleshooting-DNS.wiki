@@ -15,6 +15,7 @@ Tout d'abord, avant chaque situation j'ai démarré le serveur dhcp en faisant d
 # Situation 1
 ## Identification du problème
 Lors de l'exécution de la commande ping(direction) 8.8.8.8 cela a fonctionné, mais lorsque je ping www.woodytoys.lab ou www.google.com l'erreur suivante s'affiche Temporary failure in name resolution
+
 ![image](https://github.com/user-attachments/assets/4ca9383c-9a6c-46ec-ac92-4695d7c92b1e)
 
 grâce a cela, j'ai pu constater qu'il y a des problèmes qui peuvent affecter la direction
@@ -84,10 +85,13 @@ Apres cette modification, les pings fonctionnent
 -----------------------------------------------
 # Situation 3
 ## Identification du problème
-Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exécution de la commande ping [www.woodytoys.lab](http://www.woodytoys.lab/) L'erreur : ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
+Lors de l'exécution de la commande ping www.google.com et le ping 8.8.8.8 fonctionne correctement mais lors de l'exécution de la commande ping www.woodytoys.lab cela indique l'erreur: ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
+
+![image](https://github.com/user-attachments/assets/d81e1efc-0431-41fb-9a67-1d784f8ace6f)
+
 ![image](https://github.com/user-attachments/assets/da156043-04ee-4568-a6a8-f87172c1e139)
 
-j'ai ajouté cette zone dans le resovler afin qu'il forward bien la requete
+j'ai ajouté cette zone dans le resovler afin qu'il forward bien la requête
 zone "woodytoys.lab" IN {
 type forward;
 forwarders { 192.168.0.3; };
