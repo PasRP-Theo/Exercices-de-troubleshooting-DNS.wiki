@@ -24,6 +24,10 @@ grâce a cela, j'ai pu constater qu'il y a des problèmes qui peuvent affecter l
 j'ai utilisé la commande netstat -nltpu et ca m'indique que le dhcp est bien activé 
 ![image](https://github.com/user-attachments/assets/93ea69f9-b5bf-48b4-aa02-ec7da66c3d1a)
 
+ensuite, j'ai fais un ping www.google.com mais cette fois-ci, j'ai activé les logs serveurs du soa et du resolver en utilsant la commande named -g en laissant les fenetres ouvertes pour obtenir ceci
+![image](https://github.com/user-attachments/assets/26e06af7-76a7-4b59-a4ff-f29b41fc9552)
+
+
 j'ai ensuite regarder les logs dans le soa et cela m'indique qu'il n'y a pas de lien entre le soa et le resovler
 ![image](https://github.com/user-attachments/assets/998a59cf-f7ee-4019-8205-ed2dd30020b3)
 
