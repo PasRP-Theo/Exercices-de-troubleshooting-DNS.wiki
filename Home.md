@@ -95,6 +95,21 @@ Lors de l'exécution de la commande ping www.google.com et le ping 8.8.8.8 fonct
 
 ![image](https://github.com/user-attachments/assets/da156043-04ee-4568-a6a8-f87172c1e139)
 
+## Outils utilisés
+j'ai ensuite regarder les logs dans le resovler, j'ai eu cela comme réponse et cela signifie que le serveur DNS tente d'atteindre d'autres serveurs pour résoudre des noms de domaine, mais ne peut pas y accéder.
+
+![image](https://github.com/user-attachments/assets/923c1120-c1be-4888-b81e-ca6e5aaba28c)
+
+j'ai aussi fais une capture whire shark entre le resolver et le switch et cela met comme erreur no such name pour la zone woodytoys.lab ce qui veut dire que le DNS ne connait pas cette zone
+![image](https://github.com/user-attachments/assets/f49b2764-d8c8-4df9-8561-b29b2f1a827b)
+
+
+
+## Collecte des symptômes
+
+mauvaise configuration dans named.conf du resolver
+
+## Solution
 j'ai ajouté cette zone dans le resovler afin qu'il forward bien la requête
 zone "woodytoys.lab" IN {
 type forward;
@@ -102,12 +117,6 @@ forwarders { 192.168.0.3; };
 forward only;
 };
 
-et le ping fonctionne bien
-![image](https://github.com/user-attachments/assets/19d9a233-191c-48dd-8d22-5fdf1288924e)
-## Outils utilisés
-
-## Collecte des symptômes
-
-## Solution
-
 ## Vérification
+une fois ceci fait, j'ai refais un ping et cela a belle et bien fonctionner
+![image](https://github.com/user-attachments/assets/19d9a233-191c-48dd-8d22-5fdf1288924e)
