@@ -29,8 +29,7 @@ je suis donc aller voir dans les fichiers du resolver et effectivement il y a un
 
 
 ## Collecte des symptômes
-Les requêtes sont bloquées au niveau du serveur DNS.
-Cela indique une restriction dans les permissions de résolution DNS, probablement dans allow-query ou allow-recursion.
+Les requêtes sont bloquées au niveau du serveur DNS surement a cause d'une restriction dans allow-query ou allow-recursion.
 
 ## Solution
 
