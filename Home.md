@@ -1,14 +1,3 @@
-Ce travail consiste à débugger trois situations où le service DNS peut possiblement avoir des erreurs. 
-
-Pour ce travail, j'ai utilisé diverses commandes:
-
-* La commande cat
-* Wireshark
-* La commande ping
-* Les commandes dig et dig -x
-* Les commande named-checkconf et named-checkzone
-* Les logs serveurs
-
 Tout d'abord, avant chaque situation j'ai démarré le serveur dhcp en faisant dhcpd, le resovler et le soa en faisant named
 
 -----------------------------------------------
@@ -17,8 +6,6 @@ Tout d'abord, avant chaque situation j'ai démarré le serveur dhcp en faisant d
 Lors de l'exécution de la commande ping(direction) 8.8.8.8 cela a fonctionné, mais lorsque je ping www.woodytoys.lab ou www.google.com l'erreur suivante s'affiche Temporary failure in name resolution
 
 ![image](https://github.com/user-attachments/assets/4ca9383c-9a6c-46ec-ac92-4695d7c92b1e)
-
-grâce a cela, j'ai pu constater qu'il y a des problèmes qui peuvent affecter la direction
 
 ## Outils utilisés
 j'ai utilisé la commande netstat -nltpu et ca m'indique que le dhcp est bien activé 
