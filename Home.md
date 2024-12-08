@@ -11,11 +11,11 @@ Lors de l'exécution de la commande ping(direction) 8.8.8.8 cela a fonctionné, 
 j'ai utilisé la commande netstat -nltpu et ca m'indique que le dhcp est bien activé 
 ![image](https://github.com/user-attachments/assets/93ea69f9-b5bf-48b4-aa02-ec7da66c3d1a)
 
-ensuite, j'ai fais un ping www.google.com mais cette fois-ci, j'ai activé les logs serveurs du soa et du resolver en utilsant la commande named -g en laissant les fenetres ouvertes pour obtenir ceci
+ensuite, j'ai fais un ping www.google.com mais cette fois-ci, j'ai activé les logs serveurs du soa et du resolver en utilsant la commande named -g en laissant les fenetres ouvertes pour obtenir ceci comme erreur allow-query-cache did not match
 ![image](https://github.com/user-attachments/assets/26e06af7-76a7-4b59-a4ff-f29b41fc9552)
 
 
-j'ai ensuite regarder les logs dans le soa et cela m'indique qu'il n'y a pas de lien entre le soa et le resovler
+j'ai ensuite regarder les logs dans le soa et cela m'indique comme erreur network unreachable resolving
 ![image](https://github.com/user-attachments/assets/998a59cf-f7ee-4019-8205-ed2dd30020b3)
 
 j'ai fais une capture whireshark entre le switch et le dhcp pour voir ce qu'il n'y a pas d'erreurs particulières
@@ -24,7 +24,7 @@ j'ai fais une capture whireshark entre le switch et le dhcp pour voir ce qu'il n
 ensuite j'ai effectué une capture entre le switch et le resovler tout en pingant dans la direction et cela indique que le serveur DNS a reçu la requête mais a refusé de la traiter
 ![image](https://github.com/user-attachments/assets/bb1a9a44-9712-471c-bcf9-8f852151fe90)
 
-je suis donc aller voir dans les fichiers du resolver et effectivement il y a un soucis d'ip 
+je suis donc aller voir dans les fichiers du resolver et effectivement il y a un soucis de configuration d'ip ce qui pourrait bloquer l'accès des utilisateurs ou des serveurs internes et empêcherait de faire des requêtes récursives, ce qui pourrait provoquer des interruptions de service.
 ![image](https://github.com/user-attachments/assets/823b8994-b660-45c5-b38d-4ceb744a40d8)
 
 
