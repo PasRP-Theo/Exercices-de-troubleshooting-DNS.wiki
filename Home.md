@@ -25,6 +25,7 @@ ensuite j'ai effectué une capture entre le switch et le resovler tout en pingan
 ![image](https://github.com/user-attachments/assets/bb1a9a44-9712-471c-bcf9-8f852151fe90)
 
 je suis donc aller voir dans les fichiers du resolver et effectivement il y a un soucis de configuration d'ip ce qui pourrait bloquer l'accès des utilisateurs ou des serveurs internes et empêcherait de faire des requêtes récursives, ce qui pourrait provoquer des interruptions de service.
+
 ![image](https://github.com/user-attachments/assets/823b8994-b660-45c5-b38d-4ceb744a40d8)
 
 
