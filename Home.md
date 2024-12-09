@@ -59,8 +59,12 @@ j'ai donc fais des dig a partir du resovler pour voir ce qui ne tournait pas cor
 et en effet, il ne trouve pas le domaine
 ![image](https://github.com/user-attachments/assets/8c01c189-608e-46f4-b4b0-7c8070e019ad)
 
-j'ai aussi fais une capture whire shark entre le resolver et le switch et cela met comme erreur network unreachable pour la zone woodytoys.lab ce qui veut dire qu'il y a un soucis dans la configuration du named.conf de la zone dans le soa
+j'ai aussi fais une capture whire shark entre le resolver et le switch et cela met comme erreur network unreachable pour la zone woodytoys.lab
 ![image](https://github.com/user-attachments/assets/cae4e8d7-d801-47b7-b1e4-a3ec48d93c30)
+
+on a un message d'erreur destintaion unreachable(port unreacheable) ce qui signifie que le soa est accessible mais qu'il ne reussit pas a répondre au port 53
+ensuite les clients font des requêtes vers le SOA pour résoudre les noms de domaine www.woodytoys.lab et on a comme erreur, no such name ce qui peut nous indiquer que la zone woodytoys.zone peut etre mal configurée. 
+
 
 ## Collecte des symptômes
 La configuration du fichier named.conf dans le SOA.
