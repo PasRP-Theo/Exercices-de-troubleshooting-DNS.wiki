@@ -91,17 +91,19 @@ j'ai ensuite regarder les logs dans le resovler, j'ai eu cela comme réponse et 
 
 ![image](https://github.com/user-attachments/assets/923c1120-c1be-4888-b81e-ca6e5aaba28c)
 
-j'ai aussi fais une capture whire shark entre le resolver et le switch et cela met comme erreur no such name pour la zone woodytoys.lab ce qui veut dire que le DNS ne connait pas cette zone
+j'ai aussi fais une capture whire shark entre le resolver et le switch et cela met comme erreur no such name pour la zone woodytoys.lab
 ![image](https://github.com/user-attachments/assets/f49b2764-d8c8-4df9-8561-b29b2f1a827b)
 
-
+les clients font des requetes dns pour resoudre les noms mail.woodytoys.lab et www.woodytoys.lab et on a comme reponse no such name 
+De plus, nous avons les logs qui nous montre qu'il n'y a aucune zone pour woodytoys.lab dans le resolver et donc les requetes pour ce domaine ne fonctionne pas et par conséquent les requetes pour le domaine echoue pour les services www et mail.
+Les tentatives de résolution pour mail.woodytoys.lab nous montrent que le serveur DNS fait des requêtes vers des serveurs en amont, mais il n'y a aucune réponse valide obtenue. Cela montre une mauvaise configuration des zones DNS dans la configuration du resolver.
 
 ## Collecte des symptômes
 
 mauvaise configuration dans named.conf du resolver
 
 ## Solution
-j'ai ajouté cette zone dans le resovler afin qu'il forward bien la requête
+je l'ai trouvé assez vide donc j'ai ajouté cette zone dans le resovler afin qu'il forward bien la requête
 zone "woodytoys.lab" IN {
 type forward;
 forwarders { 192.168.0.3; };
