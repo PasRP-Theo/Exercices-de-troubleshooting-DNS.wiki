@@ -146,15 +146,26 @@ j'ai donc ete faire un netstat -nlpu et on peut voir qu'il écoute sur deux port
 J'ai ensuite recuperer les informations d'une trace whireshark afin de regarder s'il y avait quelques choses d'anormale et visiblement, il n'y a rien a signalé car nous avons bien une requete et une reponse donc ce ne provient pas du dns
 ![image](https://github.com/user-attachments/assets/ca5c7dc4-fae7-4ec7-937b-113d1642d3db)
 
-j'ai ensuite fais une apa et on peut voir qu'il y a 
+j'ai ensuite fais une apache2ctl -S ce qui me permettra d'avoir plus d'informations
 ![image](https://github.com/user-attachments/assets/22a33348-2534-4aca-a521-0720c4251512)
+et on peut constater que www.woodytoys.lab ecoute bien sur le port 80 mais blog.woodytoys.lab ecoute lui sur le port 8000, on doit donc verifier si blog est bien configuré pour le port qu'il écoute
+
+j'ai donc fais un links http://blog.woodytoys.lab:8000 et cela a fonctionné ce qui veut dire qu'il y a bien un virtualhost pour le site blog et qu'il est configuré sur le mauvais port
+![image](https://github.com/user-attachments/assets/2fa5712a-36da-4b3b-9221-1f79725ba069)
+
+je suis donc aller voir dans le fichier de configuration du virtualhost et effectivement le port était configurer en 8000 hors qu'il devrait etre en 80
+![image](https://github.com/user-attachments/assets/8e979ab9-a1e6-4e96-91ea-2a5c8608138e)
 
 
 ### Collecte des symptômes
 
 ## Solution
+il fallait juste changer le port 8000 dans le fichier de configuration en port 80
 
 ### Vérification
+apres changement, le links a fonctionné
+![image](https://github.com/user-attachments/assets/1fbb5437-baaf-4855-b679-8dc3dde7ddbd)
+
 
 -----------------------------------------
 
