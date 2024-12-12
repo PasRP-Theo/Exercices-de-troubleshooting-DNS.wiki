@@ -143,4 +143,18 @@ une fois ceci fait, j'ai refais un ping et cela a belle et bien fonctionner
 
 ### Vérification
 
------------------------------------------------
+-----------------------------------------
+
+## Situation 2
+### Identification du problème
+
+
+### Outils utilisés
+
+
+
+### Collecte des symptômes
+
+## Solution
+
+### Vérification
