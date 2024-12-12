@@ -1,13 +1,13 @@
 Tout d'abord, avant chaque situation j'ai démarré le serveur dhcp en faisant dhcpd, le resovler et le soa en faisant named
 
 -----------------------------------------------
-# Situation 1
-## Identification du problème
+## Situation 1
+### Identification du problème
 Lors de l'exécution de la commande ping(direction) 8.8.8.8 cela a fonctionné, mais lorsque je ping www.woodytoys.lab ou www.google.com l'erreur suivante s'affiche Temporary failure in name resolution
 
 ![image](https://github.com/user-attachments/assets/4ca9383c-9a6c-46ec-ac92-4695d7c92b1e)
 
-## Outils utilisés
+### Outils utilisés
 j'ai utilisé la commande netstat -nltpu et ca m'indique que le dhcp est bien activé 
 ![image](https://github.com/user-attachments/assets/93ea69f9-b5bf-48b4-aa02-ec7da66c3d1a)
 
@@ -29,7 +29,7 @@ je suis donc aller voir dans les fichiers du resolver et effectivement il y a un
 ![image](https://github.com/user-attachments/assets/823b8994-b660-45c5-b38d-4ceb744a40d8)
 
 
-## Collecte des symptômes
+### Collecte des symptômes
 Les requêtes sont bloquées au niveau du serveur DNS surement a cause d'une mauvaise configuration dans allow-query ou allow-recursion dans le resolver.
 
 ## Solution
@@ -37,18 +37,18 @@ Les requêtes sont bloquées au niveau du serveur DNS surement a cause d'une mau
 j'ai changer dans la configuration du resolver en changeant l'ip 192.168.1.0 dans le allow recursion part 192.168.0.0
 ![image](https://github.com/user-attachments/assets/9a2b5f6e-c637-4c30-a495-9f1922d173d4)
 
-## Vérification
+### Vérification
 une fois cette modification effectuée, le ping www.woodytoys.lab fonctionne
 ![image](https://github.com/user-attachments/assets/e9e6fc76-94c9-48df-92ca-96c2e65df58f)
 
 -----------------------------------------------
-# Situation 2
-## Identification du problème
+## Situation 2
+### Identification du problème
 Lors de l'exécution de la commande ping(client) www.woodytoys.lab, l'erreur suivante s'affiche name or service not known mais lors d'un ping www.google.com cela marchait, j'ai donc essayer un ping mail.woodytoys.lab et j'ai eu comme resultat cette erreur aussi name or service not known
 ![image](https://github.com/user-attachments/assets/05a2fd2a-b8f6-4a6f-b831-191f77ad9e61)
 
 
-## Outils utilisés
+### Outils utilisés
 j'ai donc testé un dig avec le soa afin de détecter des erreurs dans la configuration, et j'ai obtenu comme resulats connection refused
 ![image](https://github.com/user-attachments/assets/6cd35d9e-74a8-4aa3-b3d9-44f5cc4a257f)
 
@@ -66,10 +66,10 @@ on a un message d'erreur destintaion unreachable(port unreacheable) ce qui signi
 ensuite les clients font des requêtes vers le SOA pour résoudre les noms de domaine www.woodytoys.lab et on a comme erreur, no such name ce qui peut nous indiquer que la zone woodytoys.zone peut etre mal configurée. 
 
 
-## Collecte des symptômes
+### Collecte des symptômes
 La configuration du fichier named.conf dans le SOA.
 
-## Solution
+### Solution
 j'ai changé le liston-on 127.0.0.1/24 en listen-on 192.168.0.3 ; 127.0.0.1; ainsi que le allow-query en 192.168.0.0/24; localhost dans les options du named.conf du SOA, cela permet au serveur d’écouter à la fois sur l’adresse 192.168.0.3 et sur localhost. La modification de allow-query à 192.168.0.0/24; localhost; autorise les requêtes provenant de votre réseau local et de la machine locale.
 ![image](https://github.com/user-attachments/assets/b0e963a5-b1d4-4f6f-9979-7d0ccb9e97f3)
 
@@ -78,15 +78,15 @@ Apres cette modification, les pings fonctionnent
 
 
 -----------------------------------------------
-# Situation 3
-## Identification du problème
+## Situation 3
+### Identification du problème
 Lors de l'exécution de la commande ping www.google.com et le ping 8.8.8.8 fonctionne correctement mais lors de l'exécution de la commande ping www.woodytoys.lab cela indique l'erreur: ping: [www.woodytoys.lab](http://www.woodytoys.lab/): Name or service not known.
 
 ![image](https://github.com/user-attachments/assets/d81e1efc-0431-41fb-9a67-1d784f8ace6f)
 
 ![image](https://github.com/user-attachments/assets/da156043-04ee-4568-a6a8-f87172c1e139)
 
-## Outils utilisés
+### Outils utilisés
 j'ai ensuite regarder les logs dans le resovler, j'ai eu cela comme réponse et cela signifie que le serveur DNS tente d'atteindre d'autres serveurs pour résoudre des noms de domaine, mais ne peut pas y accéder.
 
 ![image](https://github.com/user-attachments/assets/923c1120-c1be-4888-b81e-ca6e5aaba28c)
@@ -98,11 +98,11 @@ les clients font des requetes dns pour resoudre les noms mail.woodytoys.lab et w
 De plus, nous avons les logs qui nous montre qu'il n'y a aucune zone pour woodytoys.lab dans le resolver et donc les requetes pour ce domaine ne fonctionne pas et par conséquent les requetes pour le domaine echoue pour les services www et mail.
 Les tentatives de résolution pour mail.woodytoys.lab nous montrent que le serveur DNS fait des requêtes vers des serveurs en amont, mais il n'y a aucune réponse valide obtenue. Cela montre une mauvaise configuration des zones DNS dans la configuration du resolver.
 
-## Collecte des symptômes
+### Collecte des symptômes
 
 mauvaise configuration dans named.conf du resolver
 
-## Solution
+### Solution
 je l'ai trouvé assez vide donc j'ai ajouté cette zone dans le resovler afin qu'il forward bien la requête
 zone "woodytoys.lab" IN {
 type forward;
@@ -110,6 +110,19 @@ forwarders { 192.168.0.3; };
 forward only;
 };
 
-## Vérification
+### Vérification
 une fois ceci fait, j'ai refais un ping et cela a belle et bien fonctionner
 ![image](https://github.com/user-attachments/assets/19d9a233-191c-48dd-8d22-5fdf1288924e)
+
+
+
+
+
+
+
+
+
+-------------------------
+
+
+# Troubleshotting Web
