@@ -171,17 +171,19 @@ apres changement, le links http://blog.woodytoys.lab a fonctionné
 
 ## Situation 2
 ### Identification du problème
-Apres avoir fait un links http://www.woodytoys.lab, cela ne fonctionne pas car ca ne trouve pas le serveur
+Apres avoir fait un links http://www.woodytoys.lab, cela ne fonctionne pas car ca ne la trouve pas ou que c'est mal configuré
 ![image](https://github.com/user-attachments/assets/6017caee-0387-4ccd-b357-5ad49934dea5)
 
 Et apres avoir faire un links http://blog.woodytoys.lab ca a marché
-
+![image](https://github.com/user-attachments/assets/452d8c6b-2bac-4868-821b-3e1a460a7ac0)
 
 ### Outils utilisés
-
-
+j'ai donc effecuté un links http://www.woodytoys.lab/index.html et cela a marché donc il y a surement une erreur dans la configuration de l'index.html de woodytoys.lab
+![image](https://github.com/user-attachments/assets/0de452b7-027f-4923-9939-149ca2770b61)
+je suis donc allé voir dans la configuration du virtual host de blog.woodytoys.lab si c'était bien configuré et l'erreur venait effectivement de la 
 
 ### Collecte des symptômes
+je suis donc allé voir dans 
 
 ## Solution
 
