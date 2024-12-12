@@ -1,6 +1,8 @@
 Tout d'abord, avant chaque situation j'ai démarré le serveur dhcp en faisant dhcpd, le resovler et le soa en faisant named
 
 -----------------------------------------------
+# TroubleShotting DNS
+
 ## Situation 1
 ### Identification du problème
 Lors de l'exécution de la commande ping(direction) 8.8.8.8 cela a fonctionné, mais lorsque je ping www.woodytoys.lab ou www.google.com l'erreur suivante s'affiche Temporary failure in name resolution
