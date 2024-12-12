@@ -183,8 +183,15 @@ j'ai donc effecuté un links http://www.woodytoys.lab/index.html et cela a march
 je suis donc allé voir dans la configuration du virtual host de blog.woodytoys.lab si c'était bien configuré et l'erreur venait effectivement de la 
 
 ### Collecte des symptômes
-je suis donc allé voir dans 
+je suis donc allé voir dans le virtualhost de www-woodytoys-lab.conf et il y a le directoryIndex qui n'est pas bon
+![image](https://github.com/user-attachments/assets/a55f9c5c-b8f0-48ec-a1df-e7a5e81fc09f)
+je l'ai changer en index.html
+
 
 ## Solution
-
+changer la configuration du virtualhost de www-woodytoys-lab.conf
 ### Vérification
+
+apres le changement, cela fonctionnait bien
+![image](https://github.com/user-attachments/assets/ddae6581-88d8-4b1a-9d97-57b589413cb3)
+
