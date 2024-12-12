@@ -171,6 +171,10 @@ apres changement, le links http://blog.woodytoys.lab a fonctionné
 
 ## Situation 2
 ### Identification du problème
+Apres avoir fait un links http://www.woodytoys.lab, cela ne fonctionne pas car ca ne trouve pas le serveur
+![image](https://github.com/user-attachments/assets/6017caee-0387-4ccd-b357-5ad49934dea5)
+
+Et apres avoir faire un links http://blog.woodytoys.lab ca a marché
 
 
 ### Outils utilisés
