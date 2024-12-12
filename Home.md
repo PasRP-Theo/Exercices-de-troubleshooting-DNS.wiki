@@ -163,7 +163,7 @@ je suis donc aller voir dans le fichier de configuration du virtualhost et effec
 il fallait juste changer le port 8000 dans le fichier de configuration en port 80
 
 ### Vérification
-apres changement, le links a fonctionné
+apres changement, le links http://blog.woodytoys.lab a fonctionné
 ![image](https://github.com/user-attachments/assets/1fbb5437-baaf-4855-b679-8dc3dde7ddbd)
 
 
