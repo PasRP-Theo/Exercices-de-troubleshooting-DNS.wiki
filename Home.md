@@ -139,11 +139,16 @@ mais apres avoir faire un links http://blog.woodytoys.lab cela n'a pas fonctionn
 
 
 ### Outils utilisés
-J'ai tout d'abord recuperer les informations d'une trace whireshark afin de regarder s'il y avait quelques choses d'anormale et visiblement, il n'y a rien a signalé car nous avons bien une requete et une reponse donc ce ne provient pas du dns
-![image](https://github.com/user-attachments/assets/ca5c7dc4-fae7-4ec7-937b-113d1642d3db)
 
 j'ai donc ete faire un netstat -nlpu et on peut voir qu'il écoute sur deux port
 ![image](https://github.com/user-attachments/assets/e4ac6e85-b661-4939-834e-4e36775ac05d)
+
+J'ai ensuite recuperer les informations d'une trace whireshark afin de regarder s'il y avait quelques choses d'anormale et visiblement, il n'y a rien a signalé car nous avons bien une requete et une reponse donc ce ne provient pas du dns
+![image](https://github.com/user-attachments/assets/ca5c7dc4-fae7-4ec7-937b-113d1642d3db)
+
+j'ai ensuite fais une apa et on peut voir qu'il y a 
+![image](https://github.com/user-attachments/assets/22a33348-2534-4aca-a521-0720c4251512)
+
 
 ### Collecte des symptômes
 
