@@ -128,3 +128,19 @@ une fois ceci fait, j'ai refais un ping et cela a belle et bien fonctionner
 
 
 # Troubleshotting Web
+
+## Situation 1
+### Identification du problème
+
+
+### Outils utilisés
+
+
+
+### Collecte des symptômes
+
+## Solution
+
+### Vérification
+
+-----------------------------------------------
