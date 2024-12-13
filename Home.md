@@ -134,7 +134,7 @@ une fois ceci fait, j'ai refais un ping et cela a belle et bien fonctionner
 Apres avoir fait un links http://www.woodytoys.lab, cela fonctionnait
 ![image](https://github.com/user-attachments/assets/bc4bf896-1868-42fa-8236-70057f561e1f)
 
-mais apres avoir faire un links http://blog.woodytoys.lab cela n'a pas fonctionner car ca nous renvoie sur le site de www.woodytoys.lab
+mais apres avoir faire un links http://blog.woodytoys.lab cela n'a pas fonctionner car ca nous renvoie sur l'interface de www.woodytoys.lab
 ![image](https://github.com/user-attachments/assets/13046dc6-b86f-46b1-bb92-92907db05019)
 
 
